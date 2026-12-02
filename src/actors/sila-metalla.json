@@ -1,0 +1,63 @@
+{
+  "_id": "shardssilametall",
+  "name": "Сила Металла",
+  "img": "systems/pf2e/icons/default-icons/npc.svg",
+  "notes": "<p>Sila Metalla (Strength of Metal) is one of the two constructs that guard the treasury of Gvozd's estate in Kragmir. Between fights it stands in the guardian hall as a still iron statue with a shield grown into its left arm. When the vault is breached it wakes and fights as the wall in front of its partner, Sila Mifrasa: it shoves intruders back, drags runners in on a hooked chain, and steps in to take the blows aimed at the caster. A fist-sized mithras core in an iron cage on its back powers its stride; Kragmir's mithras is failing, and a thief who pulls the core leaves the guardian slow and heavy.</p>",
+  "level": 10,
+  "rarity": "unique",
+  "size": "lg",
+  "traits": ["construct", "mindless"],
+  "abilities": {"str": 7, "dex": -1, "con": 5, "int": -5, "wis": 0, "cha": -5},
+  "ac": 30,
+  "hp": 175,
+  "perception": 18,
+  "senses": ["darkvision"],
+  "languages": [],
+  "saves": {"fort": 22, "ref": 14, "will": 18},
+  "speeds": {"land": 20},
+  "skills": {"athletics": 23},
+  "resistances": [{"type": "physical", "value": 10, "exceptions": ["adamantine"]}],
+  "strikes": [
+    {"name": "fist", "bonus": 21, "traits": ["magical", "reach-10", "unarmed"], "damage": [{"dice": "2d10+11", "type": "bludgeoning"}]},
+    {"name": "shield bash", "bonus": 21, "traits": ["agile", "magical"], "damage": [{"dice": "2d8+9", "type": "bludgeoning"}], "effects": ["push"]},
+    {"name": "hook chain", "bonus": 19, "traits": ["magical"], "range": {"increment": 30, "max": null}, "damage": [{"dice": "2d6+8", "type": "piercing"}]}
+  ],
+  "standardItems": [
+    {"slug": "push"},
+    {"group": "actions", "slug": "raise-a-shield", "selfEffect": {"name": "Effect: Raise Guard", "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Raise Guard"}},
+    {"slug": "shield-block"}
+  ],
+  "actions": [
+    {
+      "name": "Shield Arm",
+      "type": "passive",
+      "text": "<p>Сила Металла has a shield built into its left arm, which it uses as a steel shield (Hardness 5). Because the shield is part of Сила Металла, all damage in excess of the shield's Hardness is dealt only to Сила Металла.</p>"
+    },
+    {
+      "name": "Mithras Core",
+      "type": "passive",
+      "text": "<p>A fist-sized mithras core sits in a cage of iron bands on Сила Металла's back and drives its stride. A creature adjacent to Сила Металла can pull the core free with a successful [[/act disable-device dc=30]]{DC 30 Thievery} check to @UUID[Compendium.pf2e.actionspf2e.Item.Disable a Device]{Disable a Device}. On a critical failure, stored power lashes out and the creature takes @Damage[5d6[electricity]] damage (@Check[reflex|dc:29|basic] save).</p><p>Without its core, Сила Металла's Speed is 10 feet, and it can't use Inexorable March or Hook and Drag.</p>"
+    },
+    {
+      "name": "Inexorable March",
+      "type": "action",
+      "actions": 1,
+      "text": "<p>Сила Металла Strides up to its Speed, pushing back each creature whose space it moves into and damaging them if they try to stop its movement. A creature can attempt to bar the way by succeeding at a @Check[fortitude|dc:31] save. On a critical success, the resisting creature takes no damage; otherwise, it takes @Damage[(2d10+11)[bludgeoning]] damage, as if hit by Сила Металла's fist.</p>"
+    },
+    {
+      "name": "Hook and Drag",
+      "type": "action",
+      "actions": 2,
+      "text": "<p>Сила Металла makes a hook chain Strike. On a hit, the target must succeed at a @Check[fortitude|dc:29] save or be dragged up to 20 feet straight toward Сила Металла, ending in the nearest unoccupied space adjacent to it. On a critical failure, the target also lands @UUID[Compendium.pf2e.conditionitems.Item.Prone].</p>"
+    },
+    {
+      "name": "Intercept Attack",
+      "type": "reaction",
+      "category": "defensive",
+      "text": "<p><strong>Trigger</strong> An ally within 10 feet of Сила Металла takes physical damage</p><hr /><p><strong>Effect</strong> Сила Металла throws itself in the way of the blow. It can Step, but it must end the movement adjacent to the triggering ally. Сила Металла takes the damage instead of the ally, applying its own immunities, weaknesses, and resistances to it.</p>"
+    }
+  ],
+  "gear": [
+    {"slug": "steel-shield", "equip": "held1"}
+  ]
+}

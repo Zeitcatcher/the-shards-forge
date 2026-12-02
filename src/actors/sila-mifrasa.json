@@ -1,0 +1,78 @@
+{
+  "_id": "shardssilamifras",
+  "name": "Сила Мифраса",
+  "img": "systems/pf2e/icons/default-icons/npc.svg",
+  "notes": "<p>Sila Mifrasa (Strength of Mithras) is one of the two constructs that guard the treasury of Gvozd's estate in Kragmir. Between fights it stands in the guardian hall as a still metal statue with a glowing rod set into its chest. When the vault is breached it wakes, lights the hall with the glow of its core, and fights from behind its partner, Sila Metalla: it walls off exits, slows and burns intruders, and vents stored power at anyone who closes in. The rod is a mithras battery; Kragmir's mithras is failing, and a thief who pulls the rod leaves the guardian with only its smallest spells.</p>",
+  "level": 10,
+  "rarity": "unique",
+  "size": "lg",
+  "traits": ["construct", "mindless"],
+  "abilities": {"str": 3, "dex": 5, "con": 4, "int": -5, "wis": 3, "cha": -5},
+  "ac": 28,
+  "hp": 145,
+  "perception": 19,
+  "senses": ["darkvision"],
+  "languages": [],
+  "saves": {"fort": 17, "ref": 20, "will": 19},
+  "speeds": {"land": 25},
+  "skills": {"acrobatics": 19},
+  "resistances": [{"type": "physical", "value": 5, "exceptions": ["adamantine"]}],
+  "weaknesses": [{"type": "electricity", "value": 10}],
+  "strikes": [
+    {"name": "fist", "bonus": 19, "traits": ["agile", "finesse", "magical", "unarmed"], "damage": [{"dice": "2d8+8", "type": "bludgeoning"}]},
+    {"name": "mithras bolt", "bonus": 21, "traits": ["magical"], "range": {"increment": 60, "max": null}, "damage": [{"dice": "2d10+9", "type": "force"}]}
+  ],
+  "actions": [
+    {
+      "name": "Mithras Rod",
+      "type": "passive",
+      "text": "<p>A mithras rod is built into Сила Мифраса's chest, with only its glowing tip exposed. Сила Мифраса channels every spell above cantrips through the rod. A creature adjacent to Сила Мифраса can pull the rod free with a successful [[/act disable-device dc=30]]{DC 30 Thievery} check to @UUID[Compendium.pf2e.actionspf2e.Item.Disable a Device]{Disable a Device}. On a critical failure, stored power lashes out and the creature takes @Damage[5d6[electricity]] damage (@Check[reflex|dc:29|basic] save).</p><p>Without its rod, Сила Мифраса can cast only cantrips, and it can't use Draw on the Core or Overload Pulse.</p>"
+    },
+    {
+      "name": "Core Glow",
+      "type": "passive",
+      "traits": ["light"],
+      "text": "<p>While Сила Мифраса is active, the mithras in its chest sheds bright light in a 20-foot emanation and dim light for the next 20 feet.</p>",
+      "rules": [
+        {"key": "TokenLight", "value": {"bright": 20, "dim": 40, "color": "#9fd8ff", "alpha": 0.35}}
+      ]
+    },
+    {
+      "name": "Draw on the Core",
+      "type": "action",
+      "actions": 1,
+      "traits": ["concentrate"],
+      "text": "<p><strong>Frequency</strong> once per 10 minutes</p><hr /><p><strong>Effect</strong> Сила Мифраса regains one innate spell of 4th rank or lower that it has already cast today. The failing mithras strains under the load, and Сила Мифраса is @UUID[Compendium.pf2e.conditionitems.Item.Slowed]{Slowed 1} until the end of its next turn.</p>"
+    },
+    {
+      "name": "Overload Pulse",
+      "type": "action",
+      "actions": 2,
+      "traits": ["arcane", "force"],
+      "text": "<p>Сила Мифраса vents the power stored in its rod in a @Template[type:emanation|distance:15]. Each enemy in the area takes @Damage[6d8[force]|options:area-damage] damage (@Check[reflex|dc:29|basic] save). Сила Мифраса can't use Overload Pulse again for [[/gmr 1d4 #Recharge Overload Pulse]]{1d4 rounds}.</p>"
+    },
+    {
+      "name": "Feedback Arc",
+      "type": "reaction",
+      "category": "defensive",
+      "traits": ["electricity"],
+      "text": "<p><strong>Trigger</strong> A creature adjacent to Сила Мифраса hits it with a melee Strike</p><hr /><p><strong>Effect</strong> Stored power arcs back through the attacker's weapon. The attacker takes @Damage[3d6[electricity]] damage (@Check[reflex|dc:29|basic] save).</p>"
+    }
+  ],
+  "spellcasting": {
+    "name": "Arcane Innate Spells",
+    "tradition": "arcane",
+    "type": "innate",
+    "ability": "wis",
+    "dc": 29,
+    "attack": 21,
+    "spells": {
+      "0": ["shield", "frostbite", "telekinetic-projectile", "daze", "detect-magic"],
+      "1": ["grease", "force-barrage"],
+      "2": ["web", "mist", "dispel-magic", "revealing-light"],
+      "3": ["slow", "fireball", "haste"],
+      "4": ["wall-of-fire", "flicker", "translocate"],
+      "5": ["howling-blizzard", "wall-of-stone"]
+    }
+  }
+}

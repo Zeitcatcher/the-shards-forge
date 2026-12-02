@@ -123,7 +123,13 @@
     "equipment/sling": "packs/pf2e/equipment/sling.json",
     "equipment/sling-bullets": "packs/pf2e/equipment/sling-bullets.json",
     "equipment/merchants-scale": "packs/pf2e/equipment/merchants-scale.json",
-    "equipment/crowbar": "packs/pf2e/equipment/crowbar.json"
+    "equipment/crowbar": "packs/pf2e/equipment/crowbar.json",
+    "spells/frostbite": "packs/pf2e/spells/spells/cantrip/frostbite.json",
+    "spells/daze": "packs/pf2e/spells/spells/cantrip/daze.json",
+    "spells/revealing-light": "packs/pf2e/spells/spells/rank-2/revealing-light.json",
+    "spells/flicker": "packs/pf2e/spells/spells/rank-4/flicker.json",
+    "spells/howling-blizzard": "packs/pf2e/spells/spells/rank-5/howling-blizzard.json",
+    "spells/wall-of-stone": "packs/pf2e/spells/spells/rank-5/wall-of-stone.json"
   },
   "dirs": {
     "equipment": "packs/pf2e/equipment",
